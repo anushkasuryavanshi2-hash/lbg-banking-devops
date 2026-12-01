@@ -79,3 +79,36 @@ steps:
   - script: |
       docker build -t notification-service:$(Build.BuildId) ./notification-service
     displayName: 'Build Notification Service Docker image'
+  # Step 14: Install Trivy vulnerability scanner
+  - script: |
+      sudo apt-get update
+      sudo apt-get install -y wget gnupg lsb-release
+
+      wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | gpg --dearmor | sudo tee /usr/share/keyrings/trivy.gpg > /dev/null
+
+      echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/trivy.list
+
+      sudo apt-get update
+      sudo apt-get install -y trivy
+
+      trivy --version
+    displayName: 'Install Trivy vulnerability scanner'
+
+  # Step 15: Scan all Docker images for vulnerabilities
+  - script: |
+      scan_failed=0
+
+      echo "Scanning Customer Service image..."
+      trivy image --exit-code 1 --severity HIGH,CRITICAL customer-service:$(Build.BuildId) || scan_failed=1
+
+      echo "Scanning Account Service image..."
+      trivy image --exit-code 1 --severity HIGH,CRITICAL account-service:$(Build.BuildId) || scan_failed=1
+
+      echo "Scanning Payment Service image..."
+      trivy image --exit-code 1 --severity HIGH,CRITICAL payment-service:$(Build.BuildId) || scan_failed=1
+
+      echo "Scanning Notification Service image..."
+      trivy image --exit-code 1 --severity HIGH,CRITICAL notification-service:$(Build.BuildId) || scan_failed=1
+
+      exit $scan_failed
+    displayName: 'Scan Docker images for vulnerabilities'
