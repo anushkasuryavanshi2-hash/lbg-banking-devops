@@ -49,3 +49,13 @@ steps:
   - script: |
       python -m compileall -q customer-service account-service payment-service notification-service
     displayName: 'Validate Python syntax'
+
+  # Step 8: Install pytest
+  - script: |
+      python -m pip install pytest
+    displayName: 'Install pytest'
+
+  # Step 9: Run automated tests
+  - script: |
+      python -m pytest tests/ -v
+    displayName: 'Run microservice tests'
