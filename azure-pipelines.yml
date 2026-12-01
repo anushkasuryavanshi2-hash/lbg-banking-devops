@@ -59,3 +59,23 @@ steps:
   - script: |
       python -m pytest tests/ -v
     displayName: 'Run microservice tests'
+
+  # Step 10: Build Customer Service Docker image
+  - script: |
+      docker build -t customer-service:$(Build.BuildId) ./customer-service
+    displayName: 'Build Customer Service Docker image'
+
+  # Step 11: Build Account Service Docker image
+  - script: |
+      docker build -t account-service:$(Build.BuildId) ./account-service
+    displayName: 'Build Account Service Docker image'
+
+  # Step 12: Build Payment Service Docker image
+  - script: |
+      docker build -t payment-service:$(Build.BuildId) ./payment-service
+    displayName: 'Build Payment Service Docker image'
+
+  # Step 13: Build Notification Service Docker image
+  - script: |
+      docker build -t notification-service:$(Build.BuildId) ./notification-service
+    displayName: 'Build Notification Service Docker image'
