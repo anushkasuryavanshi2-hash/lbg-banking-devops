@@ -1,4 +1,6 @@
+
 from flask import Flask, jsonify
+from db import get_db_connection
 
 app = Flask(__name__)
 
@@ -13,30 +15,88 @@ def home():
 
 @app.route("/payments")
 def payments():
-    return jsonify({
-        "payments": [
-            {
-                "payment_id": "PAY001",
-                "customer_id": 1,
-                "amount": 5000,
-                "status": "Successful"
-            },
-            {
-                "payment_id": "PAY002",
-                "customer_id": 2,
-                "amount": 2500,
-                "status": "Pending"
-            }
-        ]
-    })
+    conn = None
+
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            SELECT PaymentID, PaymentCode, AccountNumber,
+                   Amount, PaymentStatus
+            FROM Payments
+        """)
+
+        rows = cursor.fetchall()
+
+        payment_list = []
+
+        for row in rows:
+            payment_list.append({
+                "id": row.PaymentID,
+                "payment_id": row.PaymentCode,
+                "account_number": row.AccountNumber,
+                "amount": float(row.Amount),
+                "status": row.PaymentStatus
+            })
+
+        cursor.close()
+
+        return jsonify({
+            "payments": payment_list
+        })
+
+    except Exception:
+        app.logger.exception("Failed to retrieve payments")
+        return jsonify({
+            "error": "Unable to retrieve payment records"
+        }), 500
+
+    finally:
+        if conn:
+            conn.close()
 
 
 @app.route("/payments/<payment_id>")
 def payment(payment_id):
-    return jsonify({
-        "payment_id": payment_id,
-        "status": "Successful"
-    })
+    conn = None
+
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            SELECT PaymentID, PaymentCode, AccountNumber,
+                   Amount, PaymentStatus
+            FROM Payments
+            WHERE PaymentCode = ?
+        """, payment_id)
+
+        row = cursor.fetchone()
+        cursor.close()
+
+        if row is None:
+            return jsonify({
+                "error": "Payment not found"
+            }), 404
+
+        return jsonify({
+            "id": row.PaymentID,
+            "payment_id": row.PaymentCode,
+            "account_number": row.AccountNumber,
+            "amount": float(row.Amount),
+            "status": row.PaymentStatus
+        })
+
+    except Exception:
+        app.logger.exception("Failed to retrieve payment")
+        return jsonify({
+            "error": "Unable to retrieve payment record"
+        }), 500
+
+    finally:
+        if conn:
+            conn.close()
 
 
 if __name__ == "__main__":

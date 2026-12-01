@@ -1,4 +1,5 @@
 from flask import Flask, jsonify
+from db import get_db_connection
 
 app = Flask(__name__)
 
@@ -13,18 +14,45 @@ def home():
 
 @app.route("/customers")
 def customers():
-    return jsonify({
-        "customers": [
-            {
-                "id": 1,
-                "name": "John Doe"
-            },
-            {
-                "id": 2,
-                "name": "Jane Smith"
-            }
-        ]
-    })
+    conn = None
+    cursor = None
+
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            SELECT CustomerID, CustomerCode, FullName, Email
+            FROM Customers
+        """)
+
+        rows = cursor.fetchall()
+
+        customer_list = []
+
+        for row in rows:
+            customer_list.append({
+                "id": row.CustomerID,
+                "customer_code": row.CustomerCode,
+                "name": row.FullName,
+                "email": row.Email
+            })
+
+        return jsonify({
+            "customers": customer_list
+        })
+
+    except Exception:
+        app.logger.exception("Failed to retrieve customers")
+        return jsonify({
+            "error": "Unable to retrieve customer records"
+        }), 500
+
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
 
 
 if __name__ == "__main__":
