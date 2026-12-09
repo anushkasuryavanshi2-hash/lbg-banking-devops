@@ -1,0 +1,49 @@
+namespace: banking
+global:
+  imageRegistry: lbgbankingacr2026.azurecr.io
+  imagePullPolicy: IfNotPresent
+
+services:
+  customer:
+    name: customer-service
+    replicaCount: 1
+    image:
+      repository: customer-service
+      tag: v2
+    containerPort: 5000
+    service:
+      type: ClusterIP
+      port: 5000
+
+  account:
+    name: account-service
+    replicaCount: 1
+    image:
+      repository: account-service
+      tag: v2
+    containerPort: 5001
+    service:
+      type: ClusterIP
+      port: 5001
+
+  payment:
+    name: payment-service
+    replicaCount: 1
+    image:
+      repository: payment-service
+      tag: v2
+    containerPort: 5002
+    service:
+      type: ClusterIP
+      port: 5002
+
+  notification:
+    name: notification-service
+    replicaCount: 1
+    image:
+      repository: notification-service
+      tag: v2
+    containerPort: 5003
+    service:
+      type: ClusterIP
+      port: 5003

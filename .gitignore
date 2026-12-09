@@ -43,3 +43,33 @@ helm/rendered-manifests.yaml
 
 # Terraform generated plans
 *.tfplan
+# Python environments (including nested service environments)
+**/venv/
+**/.venv/
+**/env/
+
+# Python test and cache artifacts
+.pytest_cache/
+**/.pytest_cache/
+**/__pycache__/
+*.pyc
+
+# Docker image archives
+*.tar
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Terraform generated files
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+
+
+# Generated Docker and Helm artifacts
+account-service-security-te
+helm/*.tgz
+helm/rendered-manifests.yaml

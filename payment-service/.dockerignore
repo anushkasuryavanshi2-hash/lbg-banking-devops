@@ -5,3 +5,16 @@ __pycache__/
 *.pyc
 .env
 .git/
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Python bytecode
+*.pyo
+*.pyd

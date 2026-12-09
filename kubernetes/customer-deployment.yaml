@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: customer-service
+  namespace: banking
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: customer-service
+
+  template:
+    metadata:
+      labels:
+        app: customer-service
+
+    spec:
+      imagePullSecrets:
+        - name: acr-secret
+
+      containers:
+        - name: customer-service
+          image: lbgbankingacr2026.azurecr.io/customer-service:7
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 5000
+              name: http

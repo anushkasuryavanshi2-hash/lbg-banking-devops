@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification-service
+  namespace: banking
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notification-service
+  template:
+    metadata:
+      labels:
+        app: notification-service
+    spec:
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: notification-service
+          image: lbgbankingacr2026.azurecr.io/notification-service:7
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5003
+              name: http

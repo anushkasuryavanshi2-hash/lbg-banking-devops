@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-service
+  namespace: banking
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payment-service
+  template:
+    metadata:
+      labels:
+        app: payment-service
+    spec:
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: payment-service
+          image: lbgbankingacr2026.azurecr.io/payment-service:7
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5002
+              name: http

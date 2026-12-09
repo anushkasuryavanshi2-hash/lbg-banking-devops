@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: account-service
+  namespace: banking
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: account-service
+  template:
+    metadata:
+      labels:
+        app: account-service
+    spec:
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: account-service
+          image: lbgbankingacr2026.azurecr.io/account-service:7
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5001
+              name: http
