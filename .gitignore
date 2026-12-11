@@ -73,3 +73,6 @@ helm/rendered-manifests.yaml
 account-service-security-te
 helm/*.tgz
 helm/rendered-manifests.yaml
+
+# Azure federated identity configuration
+federated-credential-immutable.json
