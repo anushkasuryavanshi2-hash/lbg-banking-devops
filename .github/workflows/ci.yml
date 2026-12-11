@@ -107,7 +107,7 @@ jobs:
       # Phase 6: Azure authentication using OIDC
 
       - name: Azure Login
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/azure-ai-devops-project' 
         uses: azure/login@v2
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
@@ -115,33 +115,34 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: Login to Azure Container Registry
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/azure-ai-devops-project'
         run: az acr login --name lbgbankingacr2026
 
       # Push Customer Service image
       - name: Push Customer Service image
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/azure-ai-devops-project'
         run: |
           docker tag banking/customer-service:${{ github.sha }} lbgbankingacr2026.azurecr.io/customer-service:${{ github.sha }}
           docker push lbgbankingacr2026.azurecr.io/customer-service:${{ github.sha }}
 
       # Push Account Service image
       - name: Push Account Service image
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/azure-ai-devops-project'
         run: |
           docker tag banking/account-service:${{ github.sha }} lbgbankingacr2026.azurecr.io/account-service:${{ github.sha }}
           docker push lbgbankingacr2026.azurecr.io/account-service:${{ github.sha }}
 
       # Push Payment Service image
       - name: Push Payment Service image
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/azure-ai-devops-project'
         run: |
           docker tag banking/payment-service:${{ github.sha }} lbgbankingacr2026.azurecr.io/payment-service:${{ github.sha }}
           docker push lbgbankingacr2026.azurecr.io/payment-service:${{ github.sha }}
 
       # Push Notification Service image
       - name: Push Notification Service image
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/azure-ai-devops-project'
         run: |
           docker tag banking/notification-service:${{ github.sha }} lbgbankingacr2026.azurecr.io/notification-service:${{ github.sha }}
           docker push lbgbankingacr2026.azurecr.io/notification-service:${{ github.sha }}
+          
