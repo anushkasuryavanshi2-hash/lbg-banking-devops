@@ -9,7 +9,7 @@ services:
     replicaCount: 1
     image:
       repository: customer-service
-      tag: v2
+      tag: 13f2c7bb19706dd496d5e86749774b139daf6689
     containerPort: 5000
     service:
       type: ClusterIP
@@ -20,7 +20,7 @@ services:
     replicaCount: 1
     image:
       repository: account-service
-      tag: v2
+      tag: 13f2c7bb19706dd496d5e86749774b139daf6689
     containerPort: 5001
     service:
       type: ClusterIP
@@ -31,7 +31,7 @@ services:
     replicaCount: 1
     image:
       repository: payment-service
-      tag: v2
+      tag: 13f2c7bb19706dd496d5e86749774b139daf6689
     containerPort: 5002
     service:
       type: ClusterIP
@@ -42,8 +42,9 @@ services:
     replicaCount: 1
     image:
       repository: notification-service
-      tag: v2
+      tag: 13f2c7bb19706dd496d5e86749774b139daf6689
     containerPort: 5003
     service:
       type: ClusterIP
       port: 5003
+
